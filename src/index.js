@@ -95,6 +95,13 @@ function sectionsByHeading(text) {
       continue;
     }
 
+    // Indented code blocks are literal content, not headings or section prose.
+    // Ignore them before Markdown heading and HTML-block recognition.
+    if (/^(?: {4}|\t)/.test(rawLine)) {
+      paragraphOpen = false;
+      continue;
+    }
+
     const visibility = visibleHtml(rawLine, inComment);
     const line = visibility.line;
     inComment = visibility.inComment;
