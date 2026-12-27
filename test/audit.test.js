@@ -72,6 +72,28 @@ A verification shown only in an example.
   );
 });
 
+test("headings and content inside indented code blocks do not satisfy checks", () => {
+  const result = auditText(`
+## Trigger
+Run this skill for release checks.
+
+    ## Inputs
+    A parameter example.
+    ## Side effects
+    A side-effect example.
+
+## Approval
+An actual approval section.
+`);
+
+  assert.equal(result.status, "needs-work");
+  assert.equal(result.passed, 2);
+  assert.deepEqual(
+    result.findings.filter((finding) => finding.passed).map((finding) => finding.id),
+    ["trigger", "approval"],
+  );
+});
+
 test("fences close only with a matching marker of sufficient length", () => {
   const result = auditText(`
     \`\`\`\`markdown
